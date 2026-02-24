@@ -1,0 +1,7 @@
+# Keep dist archives lean when installing from Packagist (git archive)
+/tests export-ignore
+/phpunit.xml.dist export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.vscode export-ignore
+/.idea export-ignore
