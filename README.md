@@ -25,43 +25,6 @@ HTTP transport is provided by `symfony/http-client`.
 
 ---
 
-## Development
-
-### Run tests
-
-```bash
-composer install
-composer test
-```
-
-### About the "root package version" warning
-
-When you run Composer inside this repository *without Git metadata* (no `.git/` and/or no tags), Composer cannot infer the version of the **root package** and prints:
-
-`Composer could not detect the root package ... version, defaulting to '1.0.0'`
-
-This does **not** affect consumers on Packagist. For local development you can either:
-
-- work in a real Git clone (recommended), and tag versions (e.g. `0.1.0`, `0.1.1`, ...)
-- or set `COMPOSER_ROOT_VERSION` (useful in CI without tags)
-
-Example (PowerShell):
-
-```powershell
-$env:COMPOSER_ROOT_VERSION = "dev-main"
-composer test
-```
-
-### Publishing to Packagist (recommended)
-
-Packagist derives versions from **Git tags**.
-
-1) Push this code to a Git repository (GitHub/GitLab)
-2) Create a tag, e.g. `git tag 0.1.0 && git push --tags`
-3) Submit the repository URL to Packagist
-
----
-
 ## Installation
 
 ```bash
@@ -160,6 +123,24 @@ EUREKA_LEASE_EXPIRATION=90
 EUREKA_BASIC_USER=
 EUREKA_BASIC_PASSWORD=
 ```
+
+### Running multiple instances of the same app
+
+Eureka identifies instances by `app` + `instanceId`. If you run multiple instances, make sure each instance has a **unique** `instanceId`.
+
+This bundle computes `instanceId` like this when `EUREKA_INSTANCE_ID` is empty:
+
+`{hostname-or-ip}:{appName}:{suffix}`
+
+- `suffix` defaults to `EUREKA_INSTANCE_PORT`
+- `hostname-or-ip` depends on `EUREKA_PREFER_IP`
+
+So, running multiple instances is already fine if each instance uses a different port.
+
+If you run multiple instances **on the same host and same port** (rare, but can happen behind proxies), set one of:
+
+- `EUREKA_INSTANCE_SUFFIX` (example: `blue`, `canary`, `node-1`)
+- or `EUREKA_INSTANCE_ID` (explicit unique value)
 
 ### Example `config/packages/eureka.yaml`
 
